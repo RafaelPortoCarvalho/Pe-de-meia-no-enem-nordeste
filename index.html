@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estudo exploratório das inscrições de concluintes do ensino médio no Enem de 2023 e 2024 no Nordeste.">
+  <title>Pé-de-Meia no Enem: quem chegou à prova no Nordeste em 2024?</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+  <style>
+    :root { color-scheme:light; --navy:#172e41; --ink:#233345; --muted:#607184; --bg:#f5f7f8; --line:#dce4ea; --paper:#fff; --blue:#0072b2; --orange:#e69f00; }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    a {color:#006aa5}
+    .shell {width:min(100% - 36px,1080px);margin-inline:auto}
+    .mast {background:var(--navy);color:#fff;padding:55px 0 48px}
+    .eyebrow {color:#b7d8e9;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+    h1 {font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.035em;margin:.45rem 0 1rem;max-width:850px}
+    .subtitle {font-size:1.13rem;color:#d5e4ee;max-width:850px;margin:0}
+    .auth {font-size:.88rem;color:#c6d6e0;margin-top:1.2rem}
+    .nav {background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav .shell {display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;padding:10px 0;font-size:.86rem}
+    .nav a {text-decoration:none;color:var(--navy);font-weight:600}
+    main {padding:34px 0 70px}
+    .lead {max-width:880px;margin:0 auto 30px;font-size:1.04rem}
+    .lead p {margin:0 0 12px}
+    .controls {background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:30px}
+    .controls h2 {margin:0 0 .4rem;font-size:1.25rem}
+    .controls p {margin:.25rem 0 1rem;color:var(--muted);font-size:.9rem}
+    .control-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+    .control {min-width:0;border-top:1px solid var(--line);padding-top:10px}
+    .story-section {background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;margin:24px 0}
+    h2 {font-size:clamp(1.4rem,3vw,1.8rem);line-height:1.25;color:var(--navy);margin:0 0 10px}
+    .kicker {font-size:.76rem;color:#536b7e;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+    .context {color:var(--muted);max-width:820px;margin-top:0;margin-bottom:22px}
+    .chart {width:100%;min-height:130px;overflow-x:auto}
+    .chart svg {display:block;max-width:100%;height:auto;margin:auto}
+    .chart .observablehq--inspect {white-space:normal}
+    .fine {font-size:.88rem;color:var(--muted)}
+    .method p {margin:.5em 0}
+    .method strong {color:var(--navy)}
+    footer {text-align:center;color:var(--muted);padding:0 0 30px;font-size:.86rem}
+    @media(max-width:720px) {.control-grid{grid-template-columns:1fr}.mast{padding:34px 0}.story-section{padding:17px}.nav{position:static}}
+  </style>
+</head>
+<body>
+  <header class="mast" id="inicio"><div class="shell">
+    <div class="eyebrow">UFC · CK0266 · Visualização de Dados · 2026.2</div>
+    <h1>Pé-de-Meia no Enem: quem chegou à prova no Nordeste em 2024?</h1>
+    <p class="subtitle">Uma análise exploratória das inscrições de concluintes do ensino médio em 2023 e 2024, por rede escolar, perfil socioeconômico e estado.</p>
+    <div class="auth">Luiza Esther Martins Pessoa e Rafael Porto Carvalho</div>
+  </div></header>
+  <nav class="nav"><div class="shell">
+    <a href="#controles">Explorar</a><a href="#slope">Inscrições e matrículas</a><a href="#barras">Perfil potencial</a><a href="#renda">Composição</a><a href="#mapa-secao">Mapa</a><a href="#paralelas-secao">Estados</a><a href="#metodo">Metodologia</a>
+  </div></nav>
+  <main class="shell">
+    <section class="lead"><p>Em 2024, entrou em vigor o programa Pé-de-Meia. Este projeto investiga as mudanças nas inscrições de concluintes do ensino médio no ENEM entre 2023 e 2024, com atenção às redes pública e privada e às diferenças entre os nove estados nordestinos.</p><p><strong>Importante:</strong> os dados permitem identificar um perfil socioeconômico estimado, não beneficiários confirmados do programa; as comparações não demonstram causalidade.</p></section>
+    <section class="controls" id="controles">
+      <h2>Explore os dados</h2><p>Os controles atualizam os gráficos relacionados. O critério de renda afeta apenas os indicadores do perfil socioeconômico potencial.</p>
+      <div class="control-grid">
+        <div class="control" id="controle-rede"></div>
+        <div class="control" id="controle-perfil"></div>
+        <div class="control" id="controle-renda"></div>
+        <div class="control" id="controle-estado"></div>
+      </div>
+    </section>
+    <section class="story-section" id="slope"><div class="kicker">01 · Inscrições e matrículas</div><h2>A relação entre inscrições e matrículas mudou?</h2><p class="context">Cada linha compara, entre 2023 e 2024, a razão entre concluintes inscritos no ENEM e matrículas na terceira série usadas como referência. Essa razão não equivale à proporção exata dos matriculados que se inscreveram.</p><div class="chart" id="grafico-slope"></div></section>
+    <section class="story-section" id="barras"><div class="kicker">02 · Perfil socioeconômico potencial</div><h2>O crescimento foi semelhante nas redes e nos estados?</h2><p class="context">Crescimento percentual das inscrições do perfil potencial estimado entre 2023 e 2024. As linhas pontilhadas representam os resultados regionais das duas redes. Experimente alterar o cálculo da renda nos controles.</p><div class="chart" id="grafico-barras"></div></section>
+    <section class="story-section" id="renda"><div class="kicker">03 · Composição socioeconômica</div><h2>O perfil dos inscritos mudou?</h2><p class="context">Distribuição percentual dos inscritos por faixa de renda familiar ou escolaridade dos responsáveis. A comparação mostra proporções, independentemente do tamanho do grupo.</p><div class="chart" id="grafico-composicao"></div></section>
+    <section class="story-section" id="mapa-secao"><div class="kicker">04 · Geografia</div><h2>Como a razão inscrições/matrículas variou nos estados?</h2><p class="context">As cores representam diferenças em pontos percentuais entre 2023 e 2024. A referência é a variação regional; uma cor abaixo da referência não significa necessariamente queda.</p><div class="chart" id="grafico-mapa"></div></section>
+    <section class="story-section" id="paralelas-secao"><div class="kicker">05 · Comparação multidimensional</div><h2>Quais estados apresentam perfis semelhantes?</h2><p class="context">Cada linha corresponde a um estado. Os eixos combinam a razão inscrições/matrículas, suas mudanças e os indicadores de crescimento do perfil potencial e escolaridade.</p><div class="chart" id="grafico-paralelas"></div></section>
+    <section class="story-section method" id="metodo"><div class="kicker">Sobre o estudo</div><h2>Metodologia e limites</h2>
+      <p><strong>Fontes:</strong> microdados do ENEM 2023 e 2024 (INEP), matrículas na terceira série da Sinopse Estatística do Censo Escolar e malha geográfica do IBGE.</p>
+      <p><strong>População:</strong> participantes que declararam concluir o ensino médio no ano da inscrição; não se trata de comparecimento efetivo à prova.</p>
+      <p><strong>Rede escolar:</strong> a classificação de 2023 e a de 2024 derivam de perguntas diferentes. Trajetórias mistas de 2024 não compõem a comparação principal.</p>
+      <p><strong>Renda:</strong> o perfil potencial considera idade e renda familiar por pessoa estimada com base em faixas declaradas. O leitor pode optar pelo ponto médio ou pelo teto da faixa. Não podemos confirmar elegibilidade nem benefício recebido.</p>
+      <p><strong>Indicador com Censo:</strong> inscrições de concluintes divididas pelas matrículas da terceira série são duas grandezas relacionadas, mas não representam exatamente a mesma população e podem exceder 100%.</p>
+      <p><strong>Interpretação:</strong> as diferenças entre 2023 e 2024 são descritivas e não estabelecem efeito causal do Pé-de-Meia.</p>
+      <p class="fine">Esta é a versão inicial do site. A narrativa guiada por rolagem e o pincel interativo serão incorporados posteriormente.</p>
+    </section>
+  </main>
+  <footer class="shell">Projeto acadêmico · Universidade Federal do Ceará · 2026</footer>
+  <script type="module">
+    import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+    import define from "./notebook.js";
+
+    const runtime = new Runtime();
+    const notebook = runtime.module(define);
+    function render(targetId, dependency) {
+      const target = document.getElementById(targetId);
+      if (!target) throw new Error(`Elemento não encontrado: ${targetId}`);
+      notebook.variable(new Inspector(target)).define(`exibir_${targetId}`, [dependency], value => value);
+    }
+    render("controle-rede", "viewof$rede");
+    render("controle-perfil", "viewof$perfil");
+    render("controle-renda", "viewof$criterioRenda");
+    render("controle-estado", "viewof$estado");
+    render("grafico-slope", "slopegraph");
+    render("grafico-barras", "barrasAgrupadas");
+    render("grafico-composicao", "barras100");
+    render("grafico-mapa", "mapa");
+    render("grafico-paralelas", "paralelas");
+  </script>
+</body>
+</html>
