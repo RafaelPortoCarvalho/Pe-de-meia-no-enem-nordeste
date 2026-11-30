@@ -104,7 +104,7 @@ details.note p{margin:8px 0 0}
 .story-nav.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .nav-arrow,.dot-button{display:grid;place-items:center;width:38px;height:38px;border:0;background:none;color:var(--muted);border-radius:50%;cursor:pointer;position:relative}
 .nav-arrow.jump{color:var(--accent)}
-.nav-arrow:hover:not(:disabled),.dot-button:hover{background:var(--surface);color:var(--accent)}
+.nav-arrow:hover:not(:disabled){color:var(--accent);background:transparent}.dot-button:hover{background:transparent}.dot-button:hover::before{background:var(--accent);transform:scale(1.25)}
 .nav-arrow:disabled{opacity:.3;cursor:default}
 .dot-button{height:28px}
 .dot-button::before{content:'';width:7px;height:7px;background:var(--dot);border-radius:50%;transition:transform .2s,background .2s}
@@ -155,3 +155,103 @@ dialog::backdrop{background:rgba(10,17,30,.65)} .dialog-head{display:flex;justif
 @media(max-height:380px){.story-nav{max-height:calc(100vh - var(--header-height));overflow-y:auto;top:var(--header-height);transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.js-motion .step:not(.is-active) .chapter-grid,.js-motion .step:not(.is-active) .panorama-content,.js-motion .step:not(.is-active) .summary-content{opacity:1;transform:none}}
 #card-info h3{margin-top:8px}
+
+
+/* REFINAMENTO 02 — tamanhos, composição e navegação narrativa.
+   Os filtros e as células do notebook continuam os mesmos. */
+:root { --header-height:46px; --nav-width:70px; }
+.topbar .shell { justify-content:flex-end; }
+.topbar .icon-button { width:32px; height:32px; }
+.topbar .icon { width:17px; height:17px; }
+.toplinks { gap:20px; font-size:.8rem; }
+
+/* Navegação: áreas de clique separadas, sem o fundo oval branco. */
+.story-nav { top:50%; transform:translateY(-50%); gap:2px; }
+.nav-arrow { width:42px; height:38px; }
+.nav-arrow.jump { width:36px; height:34px; }
+.nav-arrow.jump .icon { width:17px; height:17px; }
+#nav-first { margin-bottom:12px; }
+#nav-last { margin-top:12px; }
+.dot-button { width:36px; height:25px; }
+.dot-button:hover, .dot-button:active { background:transparent; }
+.dot-button:focus-visible { outline:1px solid var(--accent); outline-offset:0; }
+.dot-button[aria-current="step"]::after { inset:auto; }
+
+/* O SVG é escalado como um todo: sem recortar eixos ou mudar os dados. */
+.chart svg { max-width:100%; min-width:0; height:auto; }
+.chart { min-height:0; }
+.story-shell .chart { overflow-x:visible; }
+#story-grafico-mapa svg { width:auto; max-width:100%; max-height:clamp(280px, 57vh, 610px); }
+#story-grafico-paralelas svg { width:auto; min-width:0; max-width:100%; max-height:clamp(260px, 51vh, 560px); }
+#story-grafico-slope svg { width:auto; max-width:100%; max-height:clamp(270px, 60vh, 640px); }
+#story-grafico-barras svg { width:auto; max-width:100%; max-height:clamp(270px, 55vh, 600px); }
+#story-grafico-composicao svg { width:100%; min-width:0; }
+/* No dashboard, permitir rolagem de gráficos densos em cards estreitos. */
+.dash-card .chart svg { min-width:var(--chart-min,620px); max-width:none; }
+.dash-card .chart.map svg { min-width:350px; max-width:640px; }
+.dash-card .chart.composition svg { min-width:0; max-width:100%; }
+.dialog-body .chart svg { min-width:var(--chart-min,620px); max-width:100%; }
+
+/* Cada capítulo é uma cena. Proximity permite parar entre cenas e ler notas longas. */
+#story .step { padding:clamp(18px,3vh,36px) 0; border-bottom:1px solid var(--line); }
+#story .step:nth-child(even) { background:color-mix(in srgb,var(--surface) 17%,var(--bg)); }
+.story-shell { width:min(calc(100% - 68px),1550px); }
+.hero h1 { font-size:clamp(2.8rem,min(5.8vw,10.2vh),5.8rem); margin:0 0 18px; }
+.hero .subtitle { font-size:clamp(1rem,1.65vw,1.3rem); margin-bottom:12px; }
+.hero-context { margin:16px 0; }
+.hero .actions { margin-top:16px; }
+.authors { margin:14px 0 0; }
+#story h2 { font-size:clamp(1.9rem,min(3.2vw,5.5vh),3.35rem); margin:8px 0 13px; }
+#story .metric { font-size:clamp(3rem,min(5.2vw,8.6vh),5.6rem); margin-top:13px; }
+#story .metric-caption { margin:5px 0 10px; }
+#story .comparison { margin:8px 0 12px; padding:8px 0; }
+#story .essential { margin:10px 0; }
+#story details.note { margin-top:10px; padding-top:8px; }
+#story .plot-card { padding:clamp(14px,1.6vw,23px); }
+#story .plot-heading { margin-bottom:8px; }
+#story .plot-controls { padding-top:8px; margin-top:8px; }
+#story .section-note { margin-top:8px; margin-bottom:0; }
+#story .panorama .intro { align-items:center; gap:22px; margin-bottom:10px; grid-template-columns:1.1fr 1fr; }
+#story .panorama h2 { font-size:clamp(1.65rem,min(2.65vw,4.5vh),2.7rem); margin-bottom:0; }
+#story .panorama .plot-card { padding:14px 20px; }
+#story .summary-grid { margin:18px 0; }
+@media (min-width:1000px) {
+  #slope .chapter-grid { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(24px,3vw,48px); }
+  #renda .chapter-grid { grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:clamp(24px,3vw,48px); }
+  #barras .chapter-grid, #mapa-secao .chapter-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.65fr); gap:clamp(24px,3vw,48px); }
+}
+@media (min-width:900px) and (min-height:650px) {
+  html { scroll-snap-type:y proximity; }
+  #story .step, #dashboard { scroll-snap-align:start; }
+  #story .step { min-height:calc(100svh - var(--header-height)); }
+  #story .narrative, .hero-context { font-size:clamp(.84rem,1.05vw,.95rem); line-height:1.5; }
+}
+@media (max-width:900px), (max-height:649px) {
+  html { scroll-snap-type:none; }
+  #story .step { padding:26px 0; }
+}
+@media (max-width:760px) {
+  :root { --header-height:44px; --nav-width:36px; }
+  .story-shell { width:calc(100% - 26px); }
+  .toplinks { gap:10px; }
+  .story-nav { right:0; gap:1px; }
+  .nav-arrow,.nav-arrow.jump,.dot-button { width:32px; }
+  .nav-arrow,.nav-arrow.jump { height:30px; }
+  .dot-button { height:23px; }
+  #nav-first { margin-bottom:7px; } #nav-last { margin-top:7px; }
+  #story .panorama .intro { grid-template-columns:1fr; gap:8px; }
+  .hero h1 { font-size:clamp(2.4rem,9vw,4rem); }
+  /* Em celular, manter os rótulos legíveis; gráficos densos podem rolar. */
+  #story .chart { overflow-x:auto; }
+  #story-grafico-slope svg,#story-grafico-barras svg,#story-grafico-composicao svg,#story-grafico-paralelas svg { width:100%; min-width:580px; max-width:none; max-height:none; }
+  #story-grafico-mapa svg { width:100%; min-width:0; max-height:none; }
+}
+@media(max-height:650px) {
+  .nav-arrow,.nav-arrow.jump { height:28px; }
+  .dot-button { height:21px; }
+  #nav-first { margin-bottom:6px; } #nav-last { margin-top:6px; }
+}
+@media(max-height:380px) { .story-nav { top:var(--header-height);transform:none; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-snap-type:none; } }
+/* Ao ampliar, o mesmo gráfico sai do capítulo e ocupa o diálogo. */
+.dialog-body .chart svg { width:100%!important; min-width:0!important; max-width:100%!important; max-height:70vh!important; height:auto!important; }

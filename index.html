@@ -14,7 +14,6 @@
 </head>
 <body>
   <header class="topbar"><div class="shell">
-    <a class="brand" href="#inicio">enem<b>.</b> nordeste</a>
     <nav class="toplinks" aria-label="Menu principal">
       <a class="about-link" href="#metodo">Sobre a pesquisa</a>
       <a href="#dashboard">Explorar dados</a>
@@ -39,9 +38,10 @@
     <span class="nav-count" id="nav-count" aria-live="off">01/07</span>
   </nav>
   <main>
+    <!-- NARRATIVA: edite os títulos (h1/h2), parágrafos (p) e destaques (metric). Não altere os IDs: são usados pelo JavaScript. -->
     <div id="story">
+      <!-- ABERTURA -->
       <section class="step hero is-active" id="inicio" aria-labelledby="hero-title"><div class="story-shell">
-        <div class="eyebrow">UFC · CK0266 · Visualização de Dados · 2026.2</div>
         <h1 id="hero-title">Pé-de-Meia no ENEM:<br>quem se inscreveu no <em>Nordeste em 2024?</em></h1>
         <p class="subtitle">Como mudaram as inscrições de concluintes do ensino médio entre 2023 e 2024?</p>
         <div class="hero-context">
@@ -52,8 +52,9 @@
         <div class="actions"><a class="primary" href="#slope">Iniciar a narrativa <span aria-hidden="true">↓</span></a><a class="secondary" href="#dashboard">Explorar os dados</a></div>
         <p class="authors">Luiza Esther Martins Pessoa e Rafael Porto Carvalho</p>
       </div></section>
+      <!-- CAPÍTULO 01 — INSCRIÇÕES E MATRÍCULAS -->
       <section class="step" id="slope" aria-labelledby="slope-title"><div class="story-shell chapter-grid">
-        <article class="plot-card"><div class="plot-heading"><div><h3>Inscrições e matrículas</h3><p class="small">Slopegraph · Nordeste e estados · 2023–2024</p></div></div>
+        <article class="plot-card"><div class="plot-heading"><div><h3>Inscrições e matrículas</h3><p class="small">Slopegraph · Nordeste e estados · 2023–2024</p></div><button class="expand" type="button" data-expand="story-grafico-slope" data-title="Inscrições e matrículas">Ampliar ↗</button></div>
           <div class="chart" id="story-grafico-slope"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-rede"></div></div>
           <p class="small section-note">As linhas grossas representam o Nordeste; as finas, os estados da rede selecionada. Clique em um estado para destacá-lo na narrativa.</p>
@@ -66,8 +67,9 @@
           <details class="note"><summary>Como interpretar esse indicador?</summary><p>As duas populações são relacionadas, mas não perfeitamente equivalentes. O indicador pode superar 100%. As diferenças apresentadas usam valores aproximados; a variação pode diferir da subtração dos extremos arredondados.</p></details>
         </div>
       </div></section>
+      <!-- CAPÍTULO 02 — PERFIL POTENCIAL -->
       <section class="step" id="barras" aria-labelledby="barras-title"><div class="story-shell chapter-grid reverse">
-        <article class="plot-card"><div class="plot-heading"><div><h3>Crescimento do perfil potencial</h3><p class="small">Barras agrupadas · Comparação entre as redes</p></div></div>
+        <article class="plot-card"><div class="plot-heading"><div><h3>Crescimento do perfil potencial</h3><p class="small">Barras agrupadas · Comparação entre as redes</p></div><button class="expand" type="button" data-expand="story-grafico-barras" data-title="Crescimento do perfil potencial">Ampliar ↗</button></div>
           <div class="chart growth" id="story-grafico-barras"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-renda"></div></div>
           <p class="small section-note">As linhas pontilhadas indicam os resultados regionais. Altere a estimativa de renda para comparar os critérios.</p>
@@ -81,8 +83,9 @@
           <details class="note"><summary>Como estimamos a renda?</summary><p>Dividimos a estimativa da renda familiar, obtida a partir da faixa declarada, pelo número de moradores. Os destaques numéricos deste capítulo referem-se ao ponto médio e não mudam com o seletor.</p></details>
         </div>
       </div></section>
+      <!-- CAPÍTULO 03 — COMPOSIÇÃO -->
       <section class="step" id="renda" aria-labelledby="renda-title"><div class="story-shell chapter-grid">
-        <article class="plot-card"><div class="plot-heading"><div><h3>Composição socioeconômica</h3><p class="small">Barras empilhadas a 100% · Distribuição dos inscritos</p></div></div>
+        <article class="plot-card"><div class="plot-heading"><div><h3>Composição socioeconômica</h3><p class="small">Barras empilhadas a 100% · Distribuição dos inscritos</p></div><button class="expand" type="button" data-expand="story-grafico-composicao" data-title="Composição socioeconômica">Ampliar ↗</button></div>
           <div class="chart composition" id="story-grafico-composicao"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-perfil"></div></div>
           <p class="small section-note">O gráfico acompanha a rede e o estado selecionados na narrativa. Alterne entre renda e escolaridade.</p>
@@ -95,8 +98,9 @@
           <details class="note"><summary>Por que interpretar com cautela?</summary><p>As informações são autodeclaradas. A pergunta de renda familiar mudou de Q006, em 2023, para Q007, em 2024, em um contexto de questionário diferente. Também podemos explorar a maior escolaridade informada entre os responsáveis.</p></details>
         </div>
       </div></section>
+      <!-- CAPÍTULO 04 — MAPA -->
       <section class="step" id="mapa-secao" aria-labelledby="mapa-title"><div class="story-shell chapter-grid reverse">
-        <article class="plot-card"><div class="plot-heading"><div><h3>Distribuição geográfica</h3><p class="small">Mapa coroplético · Variação em pontos percentuais</p></div></div>
+        <article class="plot-card"><div class="plot-heading"><div><h3>Distribuição geográfica</h3><p class="small">Mapa coroplético · Variação em pontos percentuais</p></div><button class="expand" type="button" data-expand="story-grafico-mapa" data-title="Distribuição geográfica">Ampliar ↗</button></div>
           <div class="chart map" id="story-grafico-mapa"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-estado"></div></div>
           <p class="small section-note">Clique em um estado para destacá-lo. Clique novamente para retirar a seleção.</p>
@@ -109,14 +113,16 @@
           <details class="note"><summary>Como ler as cores do mapa?</summary><p>A escala é centrada na variação do Nordeste para a rede selecionada. A intensidade indica a distância em relação à referência regional. Os exemplos do texto referem-se à rede pública.</p></details>
         </div>
       </div></section>
+      <!-- CAPÍTULO 05 — COORDENADAS PARALELAS -->
       <section class="step panorama" id="paralelas-secao" aria-labelledby="paralelas-title"><div class="story-shell panorama-content">
         <div class="intro"><div><div class="kicker">05 / Comparação multidimensional</div><h2 id="paralelas-title">O que acontece quando observamos vários indicadores ao mesmo tempo?</h2></div><p>Cada linha representa um estado. Cinco eixos permitem comparar a razão inscrições/matrículas em 2023, sua variação, o crescimento do perfil potencial nas duas redes e a escolaridade dos responsáveis.</p></div>
-        <article class="plot-card"><div class="plot-heading"><div><h3>Os nove estados em cinco indicadores</h3><p class="small">Coordenadas paralelas · Comparação multidimensional</p></div></div>
+        <article class="plot-card"><div class="plot-heading"><div><h3>Os nove estados em cinco indicadores</h3><p class="small">Coordenadas paralelas · Comparação multidimensional</p></div><button class="expand" type="button" data-expand="story-grafico-paralelas" data-title="Os nove estados em cinco indicadores">Ampliar ↗</button></div>
           <div class="chart parallel" id="story-grafico-paralelas"><p class="chart-loading">Carregando visualização…</p></div>
           <p class="small section-note">Selecione uma linha para acompanhar a trajetória de um estado nos cinco eixos. O critério de renda escolhido anteriormente também altera os indicadores correspondentes.</p>
         </article>
         <p class="essential">Trajetórias semelhantes indicam posições relativas parecidas. Cruzamentos mostram mudanças de ordenação entre eixos, mas não demonstram correlação estatística ou causalidade.</p>
       </div></section>
+      <!-- ENCERRAMENTO -->
       <section class="step" id="encerramento" aria-labelledby="conclusao-title"><div class="story-shell summary-content">
         <div class="kicker">Encerramento / Síntese</div><h2 id="conclusao-title">O que os dados permitem concluir?</h2>
         <div class="summary-grid"><article class="summary-item"><div class="num">01.</div><h3>Inscrições e matrículas</h3><p>A razão cresceu mais na rede pública do Nordeste do que na privada.</p></article><article class="summary-item"><div class="num">02.</div><h3>Perfil potencial</h3><p>As inscrições desse perfil cresceram proporcionalmente mais na rede pública.</p></article><article class="summary-item"><div class="num">03.</div><h3>Diferenças regionais</h3><p>As mudanças variaram consideravelmente entre os nove estados nordestinos.</p></article></div>
@@ -125,6 +131,7 @@
         <div class="actions"><a class="primary" href="#dashboard">Agora, explore os dados <span aria-hidden="true">↓</span></a><a class="secondary" href="#metodo">Consultar metodologia</a></div>
       </div></section>
     </div>
+    <!-- DASHBOARD: os IDs dos gráficos e controles ligam o HTML ao notebook. -->
     <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title"><div class="shell">
       <div class="dash-header"><div><div class="kicker">Além da narrativa / Exploração livre</div><h2 id="dashboard-title">Explore os dados por conta própria.</h2><p>Compare os estados, altere os filtros e investigue relações entre as cinco visualizações. As seleções desta área são independentes das realizadas na narrativa.</p></div><a class="secondary" href="#inicio">↑ Voltar ao início</a></div>
       <div class="controls" id="controles"><div class="controls-heading"><h3>Filtros compartilhados</h3><button type="button" class="text-button" id="reset-filters" disabled>Restaurar filtros</button></div><div class="control-grid"><div class="control" id="controle-rede"></div><div class="control" id="controle-perfil"></div><div class="control" id="controle-renda"></div><div class="control" id="controle-estado"></div></div><p class="small section-note">A rede altera o slopegraph, a composição e o mapa. O critério de renda altera o crescimento do perfil potencial e as coordenadas paralelas.</p></div>
@@ -138,6 +145,7 @@
       </div>
       <p class="dashboard-note">Fonte: microdados do ENEM e Censo Escolar (INEP); malha geográfica (IBGE). As comparações são exploratórias e não estabelecem causalidade.</p>
     </div></section>
+    <!-- METODOLOGIA E LIMITES -->
     <section class="method-section" id="metodo"><div class="shell method-card"><div class="kicker">Sobre o estudo</div><h2>Metodologia e limites</h2>
       <p><strong>Fontes:</strong> microdados do ENEM 2023 e 2024 (INEP), matrículas na terceira série da Sinopse Estatística do Censo Escolar e malha geográfica do IBGE.</p>
       <p><strong>População:</strong> participantes que declararam concluir o ensino médio no ano da inscrição; não se trata de comparecimento efetivo à prova. A UF corresponde ao local de prova, que pode diferir do local de estudo.</p>
@@ -148,7 +156,7 @@
       <p class="fine">Tecnologias: HTML, CSS, JavaScript, Observable Runtime, D3.js, TopoJSON e Scrollama.</p>
     </div></section>
   </main>
-  <footer><div class="shell footer-row"><span>Projeto acadêmico · Universidade Federal do Ceará · 2026</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+  <footer><div class="shell footer-row"><span>Projeto acadêmico · UFC · CK0266 · Visualização de Dados · 2026.2</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
   <dialog id="chart-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h3 id="dialog-title">Visualização ampliada</h3><button class="icon-button" id="close-dialog" type="button" aria-label="Fechar visualização ampliada">×</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
   <noscript><p class="load-error">Ative o JavaScript para visualizar os gráficos e utilizar os controles interativos.</p></noscript>
   <!-- Interface: funciona mesmo se as bibliotecas de gráficos falharem. -->
