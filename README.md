@@ -3,7 +3,9 @@
 Visualização interativa que compara as inscrições de concluintes do ensino médio no Enem 2023 e 2024 nos nove estados do Nordeste, para entender se o perfil dos inscritos mudou após o Pé-de-Meia. Análise exploratória, sem causalidade.
 
 **Site:** https://rafaelportocarvalho.github.io/Pe-de-meia-no-enem-nordeste/
+
 **Autores:** Luiza Esther Martins Pessoa e Rafael Porto Carvalho
+
 **Disciplina:** CK0266 – Visualização de Dados, UFC, 2026.2
 
 ## Perguntas
