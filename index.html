@@ -39,7 +39,7 @@
     <span class="nav-count" id="nav-count" aria-live="off">01/07</span>
   </nav>
   <main>
-    <!-- NARRATIVA: edite os títulos (h1/h2), parágrafos (p) e destaques (metric). Não altere os IDs: são usados pelo JavaScript. -->
+    <!-- NARRATIVA -->
     <div id="story">
       <!-- ABERTURA -->
       <section class="step hero is-active" id="inicio" aria-labelledby="hero-title"><div class="story-shell">
@@ -55,7 +55,7 @@
         </div>
         <div class="actions"><a class="primary" href="#slope">Iniciar a narrativa <span aria-hidden="true">↓</span></a><a class="secondary" href="#dashboard">Explorar os dados</a></div>
         </div>
-        <!-- Ilustração decorativa vetorial: uma cor, sem áreas brancas fixas. -->
+        <!-- Ilustração decorativa -->
         <div class="hero-art" aria-hidden="true">
           <svg class="hero-socks" viewBox="0 0 340 340" focusable="false" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -72,22 +72,26 @@
           </svg>
         </div>
       </div></section>
-      <!-- CAPÍTULO 01 — INSCRIÇÕES E MATRÍCULAS -->
+      <!-- INSCRIÇÕES E MATRÍCULAS -->
       <section class="step" id="slope" aria-labelledby="slope-title"><div class="story-shell chapter-grid">
         <article class="plot-card"><div class="plot-heading"><div><h3>Inscrições e matrículas</h3><p class="small">Slopegraph · Nordeste e estados · 2023–2024</p></div><button class="expand" type="button" data-expand="story-grafico-slope" data-title="Inscrições e matrículas">Ampliar ↗</button></div>
           <div class="chart" id="story-grafico-slope"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-rede"></div></div>
           <p class="small section-note">As linhas grossas representam o Nordeste; as finas, os estados da rede selecionada. Clique em um estado para destacá-lo na narrativa.</p>
         </article>
-        <div class="narrative"><h2 id="slope-title">As inscrições acompanharam as matrículas escolares?</h2>
-          <div class="metric">+8,1 <small>p.p.</small></div><div class="metric-caption">Variação aproximada na rede pública do Nordeste</div>
-          <div class="comparison"><div><span>Rede pública</span><b class="public">77,1 → 85,1</b></div><div><span>Rede privada</span><b class="private">88,2 → 92,9</b></div></div>
-          <p>Comparamos as inscrições de concluintes com as matrículas na terceira série do ensino médio. A razão cresceu mais na rede pública do que na privada (+4,7 p.p.), mas não de maneira uniforme entre os estados.</p>
-          <p class="essential">O indicador não representa a proporção exata dos matriculados que se inscreveram no ENEM.</p>
-          <details class="note"><summary>Como interpretar esse indicador?</summary><p>As duas populações são relacionadas, mas não perfeitamente equivalentes. O indicador pode superar 100%. As diferenças apresentadas usam valores aproximados; a variação pode diferir da subtração dos extremos arredondados.</p></details>
+        <div class="narrative"><h2 id="slope-title">A evolução das inscrições nas duas redes</h2>
+          <div class="result-group">
+            <p class="result-context">Razão inscrições/matrículas · Nordeste · 2023 → 2024</p>
+            <div class="result-grid">
+              <div><span class="result-label">Rede pública</span><b class="result-value public">+8 <small>p.p.</small></b><span class="result-extra">77,1% → 85,1%</span></div>
+              <div><span class="result-label">Rede privada</span><b class="result-value private">+4,7 <small>p.p.</small></b><span class="result-extra">88,2% → 92,9%</span></div>
+            </div>
+          </div>
+          <p>Entre 2023 e 2024, as inscrições de concluintes no ENEM cresceram em relação às matrículas na terceira série do ensino médio nas duas redes do Nordeste, mas o avanço foi maior na pública, que reduziu a distância em relação à privada.</p>
+          <details class="note"><summary>Mais detalhes</summary><p>A razão considera todos os concluintes inscritos, sem recorte de idade ou renda, em relação às matrículas na terceira série do ensino médio. O indicador não representa a proporção exata dos matriculados que se inscreveram no ENEM: as duas populações são relacionadas, mas não perfeitamente equivalentes, e a razão pode superar 100%. A variação da rede pública, calculada antes do arredondamento, é de aproximadamente 8,1 p.p.; no destaque, apresentamos cerca de 8 p.p.</p></details>
         </div>
       </div></section>
-      <!-- CAPÍTULO 02 — PERFIL POTENCIAL -->
+      <!-- PERFIL POTENCIAL -->
       <section class="step" id="barras" aria-labelledby="barras-title"><div class="story-shell chapter-grid reverse">
         <article class="plot-card"><div class="plot-heading"><div><h3>Crescimento do perfil potencial</h3><p class="small">Barras agrupadas · Comparação entre as redes</p></div><button class="expand" type="button" data-expand="story-grafico-barras" data-title="Crescimento do perfil potencial">Ampliar ↗</button></div>
           <div class="chart growth" id="story-grafico-barras"><p class="chart-loading">Carregando visualização…</p></div>
@@ -95,45 +99,52 @@
           <p class="small section-note">As linhas pontilhadas indicam os resultados regionais. Altere a estimativa de renda para comparar os critérios.</p>
         </article>
         <div class="narrative"><h2 id="barras-title">O crescimento foi diferente para o perfil potencial?</h2>
-          <div class="metric">+20,9%</div><div class="metric-caption">Rede pública · Nordeste · Ponto médio das faixas de renda</div>
-          <div class="comparison"><div><span>Rede pública</span><b class="public">+20,9%</b></div><div><span>Rede privada</span><b class="private">+11,9%</b></div></div>
-          <p>Entre os inscritos de 14 a 24 anos com renda familiar estimada por pessoa de até meio salário mínimo, o crescimento proporcional foi maior na rede pública.</p>
-          <p>Será que essa conclusão se mantém com uma estimativa mais restritiva? Experimente alternar entre ponto médio e teto da faixa declarada.</p>
-          <p class="essential">Perfil socioeconômico potencial não significa elegibilidade comprovada ou benefício recebido.</p>
-          <details class="note"><summary>Como estimamos a renda?</summary><p>Dividimos a estimativa da renda familiar, obtida a partir da faixa declarada, pelo número de moradores. Os destaques numéricos deste capítulo referem-se ao ponto médio e não mudam com o seletor.</p></details>
+          <div class="result-group">
+            <p class="result-context">Crescimento das inscrições · Nordeste · 2023–2024<br>Estimativa de renda pelo ponto médio</p>
+            <div class="result-grid">
+              <div><span class="result-label">Rede pública</span><b class="result-value public">+20,9%</b></div>
+              <div><span class="result-label">Rede privada</span><b class="result-value private">+11,9%</b></div>
+            </div>
+          </div>
+          <p>Entre os concluintes com idade aproximada de 14 a 24 anos e renda familiar estimada de até meio salário mínimo por pessoa, as inscrições cresceram proporcionalmente mais na rede pública, onde se concentra o público potencial do Pé-de-Meia. O mesmo perfil na rede privada serve de comparação.</p>
+          <p>Alterne para o teto da faixa de renda e observe se o resultado se mantém.</p>
+          <details class="note"><summary>Mais detalhes</summary><p>Dividimos a estimativa da renda familiar, obtida a partir da faixa declarada, pelo número de moradores. Usamos as categorias de idade disponíveis nos microdados para aproximar a faixa etária. O perfil socioeconômico potencial não significa elegibilidade comprovada ou benefício recebido. Os números em destaque referem-se ao ponto médio e não mudam com o seletor.</p></details>
         </div>
       </div></section>
-      <!-- CAPÍTULO 03 — COMPOSIÇÃO -->
+      <!-- COMPOSIÇÃO SOCIOECONÔMICA -->
       <section class="step" id="renda" aria-labelledby="renda-title"><div class="story-shell chapter-grid">
         <article class="plot-card"><div class="plot-heading"><div><h3>Composição socioeconômica</h3><p class="small">Barras empilhadas a 100% · Distribuição dos inscritos</p></div><button class="expand" type="button" data-expand="story-grafico-composicao" data-title="Composição socioeconômica">Ampliar ↗</button></div>
           <div class="chart composition" id="story-grafico-composicao"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-perfil"></div></div>
           <p class="small section-note">O gráfico acompanha a rede e o estado selecionados na narrativa. Alterne entre renda e escolaridade.</p>
         </article>
-        <div class="narrative"><h2 id="renda-title">A composição socioeconômica mudou?</h2>
-          <div class="metric">78,2%</div><div class="metric-caption">Renda familiar de até um salário mínimo · Rede pública · Nordeste, 2024</div>
-          <div class="comparison"><div><span>2023</span><b>70,4%</b></div><div><span>2024</span><b class="public">78,2%</b></div></div>
-          <p>A proporção de inscritos da rede pública que declararam renda familiar de até um salário mínimo, incluindo ausência de renda, aumentou entre os dois anos.</p>
-          <p class="essential">Essa diferença nas respostas não demonstra que as famílias ficaram mais pobres ou que o programa tenha provocado a mudança.</p>
-          <details class="note"><summary>Por que interpretar com cautela?</summary><p>As informações são autodeclaradas. A pergunta de renda familiar mudou de Q006, em 2023, para Q007, em 2024, em um contexto de questionário diferente. Também podemos explorar a maior escolaridade informada entre os responsáveis.</p></details>
+        <div class="narrative"><h2 id="renda-title">O perfil socioeconômico dos inscritos</h2>
+          <div class="result-group">
+            <p class="result-context">Inscritos com renda familiar de até 1 salário mínimo (inclui ausência de renda) · Rede pública do Nordeste</p>
+            <div class="result-grid">
+              <div><span class="result-label">2023</span><b class="result-value">70,4%</b></div>
+              <div><span class="result-label">2024</span><b class="result-value public">78,2%</b></div>
+            </div>
+          </div>
+          <p>Entre os concluintes inscritos da rede pública do Nordeste, aumentou a proporção daqueles na menor faixa de renda familiar. A escolaridade dos pais, por sua vez, apresentou mudanças menos expressivas: a categoria até o ensino fundamental passou de 45,3% para 46,8%.</p>
+          <details class="note"><summary>Mais detalhes</summary><p>A composição considera todos os concluintes inscritos, sem recorte de idade ou renda. As informações são autodeclaradas. A pergunta de renda familiar mudou de Q006, em 2023, para Q007, em 2024, em um contexto de questionário diferente. A renda deste gráfico é a renda familiar total, não a renda por pessoa usada para definir o perfil potencial. A escolaridade corresponde à maior escolaridade informada entre os responsáveis. Os exemplos do texto referem-se à rede pública do Nordeste. Essas mudanças na composição dos inscritos não demonstram que as famílias ficaram mais pobres ou que o programa tenha provocado os resultados.</p></details>
         </div>
       </div></section>
-      <!-- CAPÍTULO 04 — MAPA -->
+      <!-- MAPA -->
       <section class="step" id="mapa-secao" aria-labelledby="mapa-title"><div class="story-shell chapter-grid reverse">
         <article class="plot-card"><div class="plot-heading"><div><h3>Distribuição geográfica</h3><p class="small">Mapa coroplético · Variação em pontos percentuais</p></div><button class="expand" type="button" data-expand="story-grafico-mapa" data-title="Distribuição geográfica">Ampliar ↗</button></div>
           <div class="chart map" id="story-grafico-mapa"><p class="chart-loading">Carregando visualização…</p></div>
           <div class="plot-controls"><div class="control" id="story-controle-estado"></div></div>
           <p class="small section-note">Clique em um estado para destacá-lo. Clique novamente para retirar a seleção. A referência é a variação regional, não zero.</p>
         </article>
-        <div class="narrative"><h2 id="mapa-title">Um Nordeste, diferentes resultados.</h2>
-          <div class="metric">9 <small>estados</small></div><div class="metric-caption">Diferentes trajetórias regionais</div>
-          <p>Os resultados regionais resumem situações estaduais distintas. Na rede pública, a Bahia apresenta uma elevação expressiva da razão inscrições/matrículas, enquanto o Ceará apresenta uma redução.</p>
+        <div class="narrative"><h2 id="mapa-title">As mudanças não foram uniformes entre os estados</h2>
+          <p>Ao olhar para seus nove estados, percebemos que a evolução da razão geral entre inscrições e matrículas foi bastante diferente. Na rede pública, a Bahia registrou um avanço de 28,3 p.p., enquanto o Ceará apresentou uma redução de 4,1 p.p. O mapa ajuda a localizar essas diferenças em relação à referência regional.</p>
           <div class="comparison"><div><span>Variação acima da referência</span><b class="green">● Verde</b></div><div><span>Variação abaixo da referência</span><b class="purple">● Roxo</b></div></div>
           <p class="essential">Estar abaixo da referência regional não significa necessariamente que o indicador tenha diminuído.</p>
-          <details class="note"><summary>Como ler as cores do mapa?</summary><p>A escala é centrada na variação do Nordeste para a rede selecionada. A intensidade indica a distância em relação à referência regional. Os exemplos do texto referem-se à rede pública.</p></details>
+          <details class="note"><summary>Mais detalhes</summary><p>A escala é centrada na variação do Nordeste para a rede selecionada. A intensidade indica a distância em relação à referência regional. Os exemplos do texto referem-se à rede pública.</p></details>
         </div>
       </div></section>
-      <!-- CAPÍTULO 05 — COORDENADAS PARALELAS -->
+      <!-- COORDENADAS PARALELAS -->
       <section class="step panorama" id="paralelas-secao" aria-labelledby="paralelas-title"><div class="story-shell panorama-content">
         <div class="intro"><div><h2 id="paralelas-title">O que acontece quando observamos vários indicadores ao mesmo tempo?</h2></div><p>Cada linha representa um estado. Cinco eixos permitem comparar a razão inscrições/matrículas em 2023, sua variação, o crescimento do perfil potencial nas duas redes e a escolaridade dos responsáveis.</p></div>
         <article class="plot-card"><div class="plot-heading"><div><h3>Os nove estados em cinco indicadores</h3><p class="small">Coordenadas paralelas · Comparação multidimensional</p></div><button class="expand" type="button" data-expand="story-grafico-paralelas" data-title="Os nove estados em cinco indicadores">Ampliar ↗</button></div>
@@ -153,14 +164,13 @@
     </div>
     <!-- DASHBOARD: os IDs dos gráficos e controles ligam o HTML ao notebook. -->
     <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title"><div class="shell">
-      <div class="dash-header"><div><h2 id="dashboard-title">Explore os dados por conta própria!</h2><p>Compare os estados, altere os filtros e investigue relações entre as cinco visualizações. As seleções desta área são independentes das realizadas na narrativa.</p></div><a class="secondary" href="#inicio">↑ Voltar ao início</a></div>
-      <div class="controls" id="controles"><div class="controls-heading"><h3>Filtros compartilhados</h3><button type="button" class="text-button" id="reset-filters" disabled>Restaurar filtros</button></div><div class="control-grid"><div class="control" id="controle-rede"></div><div class="control" id="controle-perfil"></div><div class="control" id="controle-renda"></div><div class="control" id="controle-estado"></div></div><p class="small section-note">A rede altera o slopegraph, a composição e o mapa. O critério de renda altera o crescimento do perfil potencial e as coordenadas paralelas.</p></div>
+      <div class="dash-header"><div><h2 id="dashboard-title">Explore os dados por conta própria!</h2><p>Compare os estados e investigue relações entre as visualizações. Selecione um estado para destacá-lo nos gráficos relacionados e use “Ampliar” para ver os detalhes. As seleções são independentes da narrativa.</p></div><a class="secondary" href="#inicio">↑ Voltar ao início</a></div>
+      <div class="controls" id="controles"><div class="controls-heading"><h3>Filtros compartilhados</h3><button type="button" class="text-button" id="reset-filters" disabled>Restaurar filtros</button></div><div class="control-grid"><div class="control" id="controle-rede"></div><div class="control" id="controle-perfil"></div><div class="control" id="controle-renda"></div><div class="control" id="controle-estado"></div></div><p class="small section-note">A rede altera o slopegraph, a composição e o mapa. O critério de renda altera o crescimento do perfil potencial e as coordenadas paralelas.</p><p class="small selection-status" id="selection-status" role="status">Nenhum estado destacado.</p></div>
       <div class="dash-grid">
         <article class="dash-card" id="card-slope"><div class="plot-heading"><div><h3>Inscrições e matrículas</h3><p class="small">Slopegraph · 2023–2024</p></div><button class="expand" type="button" data-expand="grafico-slope" data-title="Inscrições e matrículas">Ampliar ↗</button></div><div class="chart" id="grafico-slope"><p class="chart-loading">Carregando visualização…</p></div></article>
-        <article class="dash-card" id="card-barras"><div class="plot-heading"><div><h3>Crescimento do perfil potencial</h3><p class="small">Barras agrupadas</p></div><button class="expand" type="button" data-expand="grafico-barras" data-title="Crescimento do perfil potencial">Ampliar ↗</button></div><div class="chart growth" id="grafico-barras"><p class="chart-loading">Carregando visualização…</p></div></article>
         <article class="dash-card" id="card-mapa"><div class="plot-heading"><div><h3>Distribuição geográfica</h3><p class="small">Variação em relação à referência regional</p></div><button class="expand" type="button" data-expand="grafico-mapa" data-title="Distribuição geográfica">Ampliar ↗</button></div><div class="chart map" id="grafico-mapa"><p class="chart-loading">Carregando visualização…</p></div><p class="small section-note">A referência é a variação do Nordeste na rede selecionada, não zero.</p></article>
+        <article class="dash-card" id="card-barras"><div class="plot-heading"><div><h3>Crescimento do perfil potencial</h3><p class="small">Barras agrupadas</p></div><button class="expand" type="button" data-expand="grafico-barras" data-title="Crescimento do perfil potencial">Ampliar ↗</button></div><div class="chart growth" id="grafico-barras"><p class="chart-loading">Carregando visualização…</p></div></article>
         <article class="dash-card" id="card-renda"><div class="plot-heading"><div><h3>Composição socioeconômica</h3><p class="small">Barras empilhadas a 100%</p></div><button class="expand" type="button" data-expand="grafico-composicao" data-title="Composição socioeconômica">Ampliar ↗</button></div><div class="chart composition" id="grafico-composicao"><p class="chart-loading">Carregando visualização…</p></div></article>
-        <article class="dash-card" id="card-info"><div class="kicker">Visões coordenadas</div><h3>Explore as relações</h3><p class="fine">Clique em um estado no mapa, nas barras agrupadas ou nas linhas. Os gráficos relacionados respondem à seleção. Clique novamente para desfazer.</p><p class="fine" id="selection-status" role="status">Nenhum estado destacado.</p><p class="fine">Use “Ampliar” ou a rolagem horizontal dos cards para ler gráficos mais detalhados.</p></article>
         <article class="dash-card" id="card-paralelas"><div class="plot-heading"><div><h3>Comparação multidimensional</h3><p class="small">Coordenadas paralelas · Cinco indicadores</p></div><button class="expand" type="button" data-expand="grafico-paralelas" data-title="Comparação multidimensional">Ampliar ↗</button></div><div class="chart parallel" id="grafico-paralelas"><p class="chart-loading">Carregando visualização…</p></div></article>
       </div>
       <p class="dashboard-note">Fonte: microdados do ENEM e Censo Escolar (INEP); malha geográfica (IBGE). As comparações são exploratórias e não estabelecem causalidade.</p>
@@ -179,7 +189,7 @@
   <footer><div class="shell footer-row"><span>Projeto acadêmico · UFC · CK0266 · Visualização de Dados · 2026.2</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
   <dialog id="chart-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h3 id="dialog-title">Visualização ampliada</h3><button class="icon-button" id="close-dialog" type="button" aria-label="Fechar visualização ampliada">×</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
   <noscript><p class="load-error">Ative o JavaScript para visualizar os gráficos e utilizar os controles interativos.</p></noscript>
-  <!-- Interface: funciona mesmo se as bibliotecas de gráficos falharem. -->
+  <!-- Interface -->
   <script src="https://unpkg.com/scrollama@3.2.0"></script>
   <script src="./js/navigation.js"></script>
   <script src="./js/dashboard-ui.js"></script>
