@@ -440,8 +440,8 @@ Projetamos as coordenadas diretamente no plano (\`geoIdentity\`), o que é adequ
 
 const _30 = function mapa(width,nordeste,topojson,crescimento,rede,ufsNE,d3,fmt,estado,opacidade,selecionar,nomesUF)
 {
-  const largura = Math.min(width, 640);
-  const height = largura + 70;
+  const largura = 480;
+  const height = 520;
   const objeto = nordeste.objects[Object.keys(nordeste.objects)[0]];
   const estadosGeo = topojson.feature(nordeste, objeto);
   const codigo = f => +(f.properties.codarea ?? f.properties.CD_UF);
@@ -454,37 +454,55 @@ const _30 = function mapa(width,nordeste,topojson,crescimento,rede,ufsNE,d3,fmt,
   const cor = d3.scaleDiverging([centro - amplitude, centro, centro + amplitude], d3.interpolatePRGn);
 
   const projecao = d3.geoIdentity().reflectY(true)
-      .fitExtent([[10, 120], [largura - 10, height - 10]], estadosGeo);
+      .fitExtent([[12, 12], [largura - 12, height - 12]], estadosGeo);
   const caminho = d3.geoPath(projecao);
 
   const svg = d3.create("svg")
       .attr("viewBox", [0, 0, largura, height])
       .attr("width", largura)
-      .style("font", "12px sans-serif");
+      .style("font", "14px sans-serif");
 
-  svg.append("text").attr("x", 10).attr("y", 16).attr("font-weight", "bold")
-      .text(`Variação da taxa de inscrição, 2023 → 2024 – rede ${rede}`);
-  svg.append("text").attr("x", 10).attr("y", 34).attr("fill", "#444")
-      .text(`Cor centrada na variação do Nordeste (${fmt(centro)} p.p.)`);
+  const layout = d3.create("div")
+    .attr("class", "map-layout");
 
-  const id = "gradiente-" + Math.random().toString(36).slice(2);
-  svg.append("defs").append("linearGradient").attr("id", id)
-    .selectAll("stop").data(d3.ticks(0, 1, 10)).join("stop")
-      .attr("offset", t => t)
-      .attr("stop-color", t => cor(centro - amplitude + t * 2 * amplitude));
-  const legenda = svg.append("g").attr("transform", "translate(10,66)");
-  legenda.append("rect").attr("width", 240).attr("height", 12).attr("fill", `url(#${id})`);
-  legenda.selectAll("text")
-    .data([[0, centro - amplitude, "start"], [120, centro, "middle"], [240, centro + amplitude, "end"]])
-    .join("text")
-      .attr("x", ([px]) => px).attr("y", 28).attr("text-anchor", ([, , a]) => a)
-      .text(([, v], i) => `${fmt(v)} p.p.${["", " (NE)", ""][i]}`);
-  legenda.selectAll(".sentido")
-    .data([[0, "◀ abaixo do Nordeste", "start"], [240, "acima do Nordeste ▶", "end"]])
-    .join("text")
-      .attr("x", ([px]) => px).attr("y", -4).attr("text-anchor", ([, , a]) => a)
-      .attr("font-size", 11).attr("fill", "#444")
-      .text(([, t]) => t);
+  const legenda = layout.append("div", ".map-legend")
+      .attr("class", "map-legend");
+
+  legenda.append("p")
+      .attr("class", "map-legend-title")
+      .text(`Rede ${rede.toLowerCase()} · 2023–2024`);
+
+  legenda.append("p")
+      .attr("class", "map-legend-ref")
+      .text("Variação (p.p.)");
+
+  const cores = d3.range(21).map(i => {
+      const t = i / 20;
+      return `${cor(centro - amplitude + t * 2 * amplitude)} ${t * 100}%`;
+  });
+
+  const escala = legenda.append("div")
+      .attr("class", "map-legend-scale");
+
+  escala.append("div")
+      .attr("class", "map-legend-bar")
+      .attr("aria-hidden", "true")
+      .style("background", `linear-gradient(to top, ${cores.join(", ")})`);
+
+  const marcas = escala.append("div")
+      .attr("class", "map-legend-ticks")
+      .selectAll("div")
+      .data([
+          {pos: 0, valor: centro + amplitude, texto: "Acima do NE"},
+          {pos: 50, valor: centro, texto: "Referência NE"},
+          {pos: 100, valor: centro - amplitude, texto: "Abaixo do NE"}
+      ])
+      .join("div")
+      .attr("class", d => `map-legend-tick${d.pos === 50 ? " is-reference" : ""}`)
+      .style("top", d => `${d.pos}%`);
+
+  marcas.append("strong").text(d => fmt(d.valor));
+  marcas.append("span").text(d => d.texto);
 
   const feicoes = d3.sort(estadosGeo.features, f => porCodigo.get(codigo(f))?.unidade === estado ? 1 : 0);
   const uf = f => porCodigo.get(codigo(f))?.unidade;
@@ -506,7 +524,7 @@ const _30 = function mapa(width,nordeste,topojson,crescimento,rede,ufsNE,d3,fmt,
 
   const rotulo = svg.append("g").attr("pointer-events", "none").selectAll("text").data(feicoes).join("text")
       .attr("transform", f => `translate(${caminho.centroid(f)})`)
-      .attr("text-anchor", "middle").attr("font-size", 11)
+      .attr("text-anchor", "middle").attr("font-size", 14)
       .attr("fill", f => {
         const d = porCodigo.get(codigo(f));
         return d && d3.lab(cor(d.var_taxa_pp)).l < 55 ? "white" : "black";
@@ -518,7 +536,14 @@ const _30 = function mapa(width,nordeste,topojson,crescimento,rede,ufsNE,d3,fmt,
     return d ? `${d.var_taxa_pp > 0 ? "+" : ""}${fmt(d.var_taxa_pp)}` : "";
   });
 
-  return svg.node();
+  svg.attr("class", "map-svg");
+
+  layout.append("div")
+      .attr("class", "map-geometry")
+      .node()
+      .appendChild(svg.node());
+
+  return layout.node();
 }
 ;
 
