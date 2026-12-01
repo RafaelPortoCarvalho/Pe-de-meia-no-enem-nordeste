@@ -7,7 +7,9 @@ Visualização interativa que compara as inscrições de concluintes do ensino m
 **Disciplina:** CK0266 – Visualização de Dados, UFC, 2026.2
 
 ## Perguntas
-1. Quem passou a se inscrever? 2. O perfil dos inscritos mudou? 3. A mudança foi igual entre os estados?
+1. Quem passou a se inscrever?
+2. O perfil dos inscritos mudou?
+3. A mudança foi igual entre os estados?
 
 ## Visualizações
 Básicas: slopegraph, barras agrupadas, barras 100%. Especiais: mapa coroplético, coordenadas paralelas.
