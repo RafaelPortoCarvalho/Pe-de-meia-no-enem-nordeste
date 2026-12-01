@@ -662,11 +662,11 @@ const _39 = function(criterioRenda,crescimentoPorRenda,resumoPorRenda){return(
 export default function define(runtime) {
   const main = runtime.module();
   const files = [
-    {name: "composicao.csv", href: "./composicao.csv", mimeType: "text/csv", lastModified: 1794928102000, size: 83706},
-    {name: "nordeste.json", href: "./nordeste.json", mimeType: "application/json", lastModified: 1794944901859, size: 101719},
-    {name: "contagens_taxa.csv", href: "./contagens_taxa.csv", mimeType: "text/csv", lastModified: 1795904243567, size: 7565},
-    {name: "crescimento.csv", href: "./crescimento.csv", mimeType: "text/csv", lastModified: 1795904241251, size: 11696},
-    {name: "resumo_uf_nordeste.csv", href: "./resumo_uf_nordeste.csv", mimeType: "text/csv", lastModified: 1795904239077, size: 1900}
+    {name: "composicao.csv", href: "./data/composicao.csv", mimeType: "text/csv", lastModified: 1794928102000, size: 83706},
+    {name: "nordeste.json", href: "./data/nordeste.json", mimeType: "application/json", lastModified: 1794944901859, size: 101719},
+    {name: "contagens_taxa.csv", href: "./data/contagens_taxa.csv", mimeType: "text/csv", lastModified: 1795904243567, size: 7565},
+    {name: "crescimento.csv", href: "./data/crescimento.csv", mimeType: "text/csv", lastModified: 1795904241251, size: 11696},
+    {name: "resumo_uf_nordeste.csv", href: "./data/resumo_uf_nordeste.csv", mimeType: "text/csv", lastModified: 1795904239077, size: 1900}
   ];
   const arquivosPorNome = new Map(files.map(f => [f.name, new URL(f.href, import.meta.url)]));
   main.builtin("FileAttachment", runtime.fileAttachments(nome => arquivosPorNome.get(nome)));

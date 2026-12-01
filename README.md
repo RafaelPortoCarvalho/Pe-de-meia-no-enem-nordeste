@@ -29,6 +29,9 @@ Pasta raiz: `python3 -m http.server` e abrir http://localhost:8000.
 ## Dados
 Microdados do Enem 2023/2024 e Censo Escolar (INEP); malha de estados (IBGE). Os arquivos brutos e o CSV processado (215 MB) não estão no repositório: [links].
 
+## Materiais do projeto
+Pasta no Google Drive com todo o material do projeto, da limpeza dos dados à documentação: https://drive.google.com/drive/folders/1m9Tp7huzB2-0F-f2z2-18RO1t_9HrR0B
+
 ## Tecnologias
 Python/pandas, Jupyter, Tableau (exploração), Figma e Canva (esboço), Observable, D3.js, TopoJSON, Scrollama, GitHub Pages.
 
