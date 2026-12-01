@@ -8,6 +8,49 @@ Visualização interativa que compara as inscrições de concluintes do ensino m
 
 **Disciplina:** CK0266 – Visualização de Dados, UFC, 2026.2
 
+## Apresentação
+Slides da entrega final: [Apresentacao_Pe-de-Meia_final.pdf](entrega/Apresentacao_Pe-de-Meia_final.pdf)
+
+## Screenshots
+
+### Abertura
+![Topo do site](entrega/screenshots/01_topo.png)
+
+### 01 · Inscrições e matrículas
+![Slopegraph de inscrições e matrículas](entrega/screenshots/02_inscricoes_matriculas.png)
+
+### 02 · Perfil socioeconômico potencial
+![Barras agrupadas do perfil potencial](entrega/screenshots/03_perfil_potencial.png)
+
+### 03 · Composição socioeconômica
+![Barras 100% por faixa de renda](entrega/screenshots/04_composicao_socioeconomica.png)
+
+### 04 · Geografia
+![Mapa coroplético do Nordeste](entrega/screenshots/05_geografia.png)
+
+### 05 · Comparação multidimensional
+![Coordenadas paralelas dos nove estados](entrega/screenshots/06_coordenadas_paralelas.png)
+
+### Síntese
+![O que os dados permitem concluir](entrega/screenshots/07_sintese.png)
+
+### Explore os dados
+![Painel de exploração](entrega/screenshots/08_exploracao.png)
+
+### Visões coordenadas: estado selecionado
+![Ceará destacado em todos os gráficos](entrega/screenshots/09_estado_selecionado.png)
+
+### Visão ampliada
+![Gráfico aberto pelo botão Ampliar](entrega/screenshots/10_ampliar.png)
+
+### Metodologia e limites
+![Seção de metodologia](entrega/screenshots/11_metodologia.png)
+
+### Acessibilidade de cores
+Mapa visto com emulação de deuteranopia no navegador.
+
+![Mapa com emulação de daltonismo](entrega/screenshots/12_acessibilidade_cores.png)
+
 ## Perguntas
 1. Quem passou a se inscrever?
 2. O perfil dos inscritos mudou?
@@ -24,7 +67,7 @@ Pasta raiz: `python3 -m http.server` e abrir http://localhost:8000.
 - `/` site (HTML, CSS, JS, D3, Scrollama)
 - `data/` CSVs agregados e malha do Nordeste (TopoJSON)
 - `notebooks/` processamento em Jupyter e notebook Observable
-- `entrega/` apresentação em PDF e screenshots
+- `entrega/` apresentação em PDF e `screenshots/` com capturas de tela do site
 
 ## Dados
 Microdados do Enem 2023/2024 e Censo Escolar (INEP); malha de estados (IBGE). Os arquivos brutos e o CSV processado (215 MB) não estão no repositório: [links].
